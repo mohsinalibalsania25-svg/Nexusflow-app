@@ -1,0 +1,1039 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marketing</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+        <style>
+        :root {
+            --primary-color: #6C63FF;
+            --secondary-color: #4A44C6;
+            --accent-color: #FF6584;
+            --text-light: #f8f9fa;
+            --text-dark: #2D3748;
+            --gradient: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8f9fa;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .navbar-custom {
+            background: var(--gradient);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            padding: 0.8rem 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .navbar-custom.scrolled {
+            padding: 0.5rem 1rem;
+            background: rgba(108, 99, 255, 0.95);
+            backdrop-filter: blur(10px);
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.8rem;
+            color: var(--text-light) !important;
+            display: flex;
+            align-items: center;
+        }
+        
+        .navbar-brand i {
+            margin-right: 10px;
+            color: var(--accent-color);
+            font-size: 1.9rem;
+        }
+        
+        .navbar-nav .nav-link {
+            color: var(--text-light) !important;
+            font-weight: 500;
+            margin: 0 8px;
+            padding: 8px 16px !important;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .navbar-nav .nav-link:hover {
+            background-color: rgba(255, 255, 255, 0.15);
+            transform: translateY(-2px);
+        }
+        
+        .navbar-nav .nav-link.active {
+            background-color: rgba(255, 255, 255, 0.2);
+            font-weight: 600;
+        }
+        
+        .navbar-nav .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 50%;
+            background-color: var(--accent-color);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+        
+        .navbar-nav .nav-link:hover::after {
+            width: 70%;
+        }
+        
+        .search-form {
+            position: relative;
+        }
+        
+        .search-form .form-control {
+            border-radius: 50px;
+            border: none;
+            padding: 10px 20px;
+            padding-right: 45px;
+            background-color: rgba(255, 255, 255, 0.15);
+            color: var(--text-light);
+            transition: all 0.3s ease;
+            width: 220px;
+        }
+        
+        .search-form .form-control::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+        
+        .search-form .form-control:focus {
+            background-color: rgba(255, 255, 255, 0.25);
+            box-shadow: 0 0 0 2px rgba(255, 101, 132, 0.5);
+            color: var(--text-light);
+        }
+        
+        .search-btn {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: transparent;
+            border: none;
+            color: var(--text-light);
+            cursor: pointer;
+        }
+        
+        .navbar-toggler {
+            border: none;
+            padding: 4px 8px;
+        }
+        
+        .navbar-toggler:focus {
+            box-shadow: none;
+        }
+        
+        .navbar-toggler-icon {
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255, 255, 255, 0.9%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+        }
+        
+        .dropdown-menu {
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: none;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        
+        .dropdown-item {
+            padding: 10px 20px;
+            transition: all 0.2s ease;
+        }
+        
+        .dropdown-item:hover {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .badge-notification {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            background-color: var(--accent-color);
+            color: white;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            font-size: 0.7rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        /* Demo content */
+        .demo-content {
+            padding: 100px 20px;
+            text-align: center;
+            color: var(--text-dark);
+        }
+        
+        .demo-content h1 {
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+        
+        .demo-content p {
+            max-width: 600px;
+            margin: 0 auto 30px;
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+        
+        .btn-primary-custom {
+            background: var(--gradient);
+            border: none;
+            color: white;
+            padding: 10px 25px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary-custom:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 15px rgba(108, 99, 255, 0.4);
+        }
+        
+        @media (max-width: 991px) {
+            .navbar-nav {
+                padding: 15px 0;
+            }
+            
+            .navbar-nav .nav-link {
+                margin: 5px 0;
+            }
+            
+            .search-form {
+                margin-top: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-custom fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="/index.html">
+                <i class="fas fa-code-branch"></i> NexusFlow
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent" aria-controls="navbarContent" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarContent">
+                <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link" aria-current="page" href="/index.html">
+                            <i class="fas fa-home me-1"></i> Home
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/explore.html">
+                            <i class="fas fa-compass me-1"></i> Explore
+                        </a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle active" href="/services.html" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="fas fa-th me-1"></i> Services
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+                            <li><a class="dropdown-item" href="/webdesign.html"><i class="fas fa-palette me-2"></i> Web Design</a></li>
+                            <li><a class="dropdown-item" href="/development.html"><i class="fas fa-code me-2"></i> Development</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="/marketing.html"><i class="fas fa-bullhorn me-2"></i> Marketing</a></li>
+                            <li><a class="dropdown-item" href="/photography.html"><i class="fas fa-camera me-2"></i> Photography</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/about.html">
+                            <i class="fas fa-info-circle me-1"></i> About
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="/register.html">
+                            <i class="fas fa-info-circle me-1"></i> Register
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="/login.html">
+                            <i class="fas fa-info-circle me-1"></i> Login
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/contact.html">
+                            <i class="fas fa-envelope me-1"></i> Contact
+                            <span class="badge-notification">3</span>
+                        </a>
+                    </li>
+                </ul>
+                <form class="d-flex search-form">
+                    <input class="form-control" type="search" placeholder="Search..." aria-label="Search">
+                    <button class="search-btn" type="submit">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </form>
+                <div class="ms-3">
+                    <button class="btn btn-outline-light rounded-pill px-4">
+                        <i class="fas fa-user me-1"></i> Sign In
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <!-- Marketing Hero Section -->
+<section class="marketing-hero">
+    <div class="container">
+        <h1>Data-Driven Marketing Solutions</h1>
+        <p>We create strategic marketing campaigns that drive growth, increase visibility, and deliver measurable results for your business.</p>
+        <div class="d-flex flex-wrap justify-content-center gap-3">
+            <button class="btn btn-light btn-lg">
+                <i class="fas fa-chart-line me-2"></i> View Case Studies
+            </button>
+            <button class="btn btn-outline-light btn-lg">
+                <i class="fas fa-calendar me-2"></i> Free Consultation
+            </button>
+        </div>
+    </div>
+</section>
+
+<!-- Services Section -->
+<section class="services-section">
+    <div class="container">
+        <div class="section-title">
+            <h2>Our Marketing Services</h2>
+            <p>Comprehensive digital marketing strategies tailored to your business goals and target audience.</p>
+        </div>
+        
+        <div class="row">
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <h3>SEO Optimization</h3>
+                    <p>Improve your search engine rankings and drive organic traffic with our comprehensive SEO strategies.</p>
+                    <a href="#" class="btn btn-outline-primary">Learn More</a>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-ad"></i>
+                    </div>
+                    <h3>PPC Advertising</h3>
+                    <p>Targeted pay-per-click campaigns that maximize ROI and drive qualified leads to your business.</p>
+                    <a href="#" class="btn btn-outline-primary">Learn More</a>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-share-alt"></i>
+                    </div>
+                    <h3>Social Media Marketing</h3>
+                    <p>Engage your audience and build brand loyalty through strategic social media campaigns.</p>
+                    <a href="#" class="btn btn-outline-primary">Learn More</a>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-envelope-open-text"></i>
+                    </div>
+                    <h3>Email Marketing</h3>
+                    <p>Nurture leads and retain customers with personalized email campaigns that convert.</p>
+                    <a href="#" class="btn btn-outline-primary">Learn More</a>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-pencil-alt"></i>
+                    </div>
+                    <h3>Content Marketing</h3>
+                    <p>Create valuable content that attracts, engages, and converts your target audience.</p>
+                    <a href="#" class="btn btn-outline-primary">Learn More</a>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-analytics"></i>
+                    </div>
+                    <h3>Marketing Analytics</h3>
+                    <p>Data-driven insights to measure performance and optimize your marketing strategies.</p>
+                    <a href="#" class="btn btn-outline-primary">Learn More</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Results Section -->
+<section class="results-section">
+    <div class="container">
+        <div class="section-title">
+            <h2>Proven Results</h2>
+            <p>We deliver measurable outcomes that drive business growth and maximize marketing ROI.</p>
+        </div>
+        
+        <div class="row">
+            <div class="col-lg-3 col-md-6 mb-4">
+                <div class="result-card text-center">
+                    <div class="result-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>+240%</h3>
+                    <p>Average Increase in Organic Traffic</p>
+                </div>
+            </div>
+            
+            <div class="col-lg-3 col-md-6 mb-4">
+                <div class="result-card text-center">
+                    <div class="result-icon">
+                        <i class="fas fa-dollar-sign"></i>
+                    </div>
+                    <h3>5.2x</h3>
+                    <p>Average ROI on Marketing Spend</p>
+                </div>
+            </div>
+            
+            <div class="col-lg-3 col-md-6 mb-4">
+                <div class="result-card text-center">
+                    <div class="result-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>+180%</h3>
+                    <p>Increase in Qualified Leads</p>
+                </div>
+            </div>
+            
+            <div class="col-lg-3 col-md-6 mb-4">
+                <div class="result-card text-center">
+                    <div class="result-icon">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <h3>#1</h3>
+                    <p>Page Rankings for Target Keywords</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Process Section -->
+<section class="process-section">
+    <div class="container">
+        <div class="section-title">
+            <h2>Our Marketing Process</h2>
+            <p>A strategic approach to ensure your marketing efforts deliver maximum impact and results.</p>
+        </div>
+        
+        <div class="row">
+            <div class="col-lg-3 col-md-6 mb-4">
+                <div class="process-step">
+                    <div class="process-number">1</div>
+                    <h3>Discovery & Analysis</h3>
+                    <p>We analyze your business, competitors, and target audience to develop a customized strategy.</p>
+                </div>
+            </div>
+            
+            <div class="col-lg-3 col-md-6 mb-4">
+                <div class="process-step">
+                    <div class="process-number">2</div>
+                    <h3>Strategy Development</h3>
+                    <p>We create a comprehensive marketing plan with clear objectives and measurable KPIs.</p>
+                </div>
+            </div>
+            
+            <div class="col-lg-3 col-md-6 mb-4">
+                <div class="process-step">
+                    <div class="process-number">3</div>
+                    <h3>Implementation</h3>
+                    <p>Our team executes the strategy across all selected channels with precision and expertise.</p>
+                </div>
+            </div>
+            
+            <div class="col-lg-3 col-md-6 mb-4">
+                <div class="process-step">
+                    <div class="process-number">4</div>
+                    <h3>Optimization</h3>
+                    <p>We continuously monitor performance and optimize campaigns for maximum results.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Case Studies Section -->
+<section class="case-studies-section">
+    <div class="container">
+        <div class="section-title">
+            <h2>Success Stories</h2>
+            <p>Real results from our marketing campaigns that transformed businesses.</p>
+        </div>
+        
+        <div class="row">
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="case-study-card">
+                    <div class="case-study-img">
+                        <i class="fas fa-shopping-bag"></i>
+                    </div>
+                    <div class="case-study-content">
+                        <h3>Fashion E-Commerce</h3>
+                        <p>Increased online sales by 320% through targeted social media and email marketing campaigns.</p>
+                        <div class="case-study-stats">
+                            <div class="stat">
+                                <strong>320%</strong>
+                                <span>Sales Increase</span>
+                            </div>
+                            <div class="stat">
+                                <strong>45%</strong>
+                                <span>ROI</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="case-study-card">
+                    <div class="case-study-img">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <div class="case-study-content">
+                        <h3>SaaS Platform</h3>
+                        <p>Generated 2,500+ qualified leads in 6 months through content marketing and SEO optimization.</p>
+                        <div class="case-study-stats">
+                            <div class="stat">
+                                <strong>2,500+</strong>
+                                <span>Qualified Leads</span>
+                            </div>
+                            <div class="stat">
+                                <strong>180%</strong>
+                                <span>Traffic Growth</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="case-study-card">
+                    <div class="case-study-img">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <div class="case-study-content">
+                        <h3>Restaurant Chain</h3>
+                        <p>Boosted reservations by 150% with localized SEO and social media influencer partnerships.</p>
+                        <div class="case-study-stats">
+                            <div class="stat">
+                                <strong>150%</strong>
+                                <span>Reservation Increase</span>
+                            </div>
+                            <div class="stat">
+                                <strong>4.8★</strong>
+                                <span>Average Rating</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Pricing Section -->
+<section class="pricing-section">
+    <div class="container">
+        <div class="section-title">
+            <h2>Marketing Packages</h2>
+            <p>Flexible marketing solutions designed to fit your budget and business objectives.</p>
+        </div>
+        
+        <div class="row justify-content-center">
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="pricing-card">
+                    <div class="pricing-header">
+                        <h3 class="pricing-name">Starter</h3>
+                        <div class="pricing-price">$999</div>
+                        <div class="pricing-period">per month</div>
+                    </div>
+                    <ul class="pricing-features">
+                        <li><i class="fas fa-check"></i> Basic SEO Optimization</li>
+                        <li><i class="fas fa-check"></i> Social Media Management (2 platforms)</li>
+                        <li><i class="fas fa-check"></i> Monthly Performance Report</li>
+                        <li><i class="fas fa-times"></i> PPC Campaign Management</li>
+                        <li><i class="fas fa-times"></i> Content Creation</li>
+                        <li><i class="fas fa-times"></i> Email Marketing</li>
+                    </ul>
+                    <button class="btn btn-outline-primary w-100">Get Started</button>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="pricing-card featured">
+                    <div class="pricing-header">
+                        <h3 class="pricing-name">Growth</h3>
+                        <div class="pricing-price">$2,499</div>
+                        <div class="pricing-period">per month</div>
+                    </div>
+                    <ul class="pricing-features">
+                        <li><i class="fas fa-check"></i> Advanced SEO Strategy</li>
+                        <li><i class="fas fa-check"></i> Social Media Management (4 platforms)</li>
+                        <li><i class="fas fa-check"></i> PPC Campaign Management</li>
+                        <li><i class="fas fa-check"></i> Content Creation (4 pieces/month)</li>
+                        <li><i class="fas fa-check"></i> Email Marketing Campaigns</li>
+                        <li><i class="fas fa-times"></i> Marketing Automation</li>
+                    </ul>
+                    <button class="btn btn-primary-custom w-100">Get Started</button>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="pricing-card">
+                    <div class="pricing-header">
+                        <h3 class="pricing-name">Enterprise</h3>
+                        <div class="pricing-price">$4,999</div>
+                        <div class="pricing-period">per month</div>
+                    </div>
+                    <ul class="pricing-features">
+                        <li><i class="fas fa-check"></i> Comprehensive SEO Strategy</li>
+                        <li><i class="fas fa-check"></i> Full Social Media Management</li>
+                        <li><i class="fas fa-check"></i> Advanced PPC Campaigns</li>
+                        <li><i class="fas fa-check"></i> Content Creation (8 pieces/month)</li>
+                        <li><i class="fas fa-check"></i> Marketing Automation</li>
+                        <li><i class="fas fa-check"></i> Dedicated Account Manager</li>
+                    </ul>
+                    <button class="btn btn-outline-primary w-100">Get Started</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="cta-section">
+    <div class="container">
+        <h2>Ready to Accelerate Your Growth?</h2>
+        <p>Let's develop a marketing strategy that drives real results for your business.</p>
+        <div class="d-flex flex-wrap justify-content-center gap-3">
+            <button class="btn btn-light btn-lg">
+                <i class="fas fa-paper-plane me-2"></i> Start Your Campaign
+            </button>
+            <button class="btn btn-outline-light btn-lg">
+                <i class="fas fa-chart-bar me-2"></i> Free Marketing Audit
+            </button>
+        </div>
+    </div>
+</section>
+
+<style>
+    /* Marketing Page Styles */
+    .marketing-hero {
+        background: linear-gradient(135deg, #6C63FF 0%, #4A44C6 100%);
+        color: white;
+        padding: 140px 0 80px;
+        text-align: center;
+    }
+    
+    .marketing-hero h1 {
+        font-size: 3.5rem;
+        font-weight: 700;
+        margin-bottom: 1.5rem;
+    }
+    
+    .marketing-hero p {
+        font-size: 1.3rem;
+        max-width: 700px;
+        margin: 0 auto 2rem;
+        opacity: 0.9;
+    }
+    
+    .section-title {
+        text-align: center;
+        margin-bottom: 3rem;
+        position: relative;
+    }
+    
+    .section-title h2 {
+        font-weight: 700;
+        color: var(--text-dark);
+        margin-bottom: 1rem;
+    }
+    
+    .section-title p {
+        color: #6c757d;
+        max-width: 600px;
+        margin: 0 auto;
+    }
+    
+    .section-title::after {
+        content: '';
+        position: absolute;
+        bottom: -10px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 80px;
+        height: 4px;
+        background: var(--gradient);
+        border-radius: 2px;
+    }
+    
+    .services-section {
+        padding: 80px 0;
+    }
+    
+    .service-card {
+        background: white;
+        border-radius: 15px;
+        padding: 2.5rem 2rem;
+        text-align: center;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        transition: all 0.3s ease;
+        height: 100%;
+        border: 1px solid #f0f0f0;
+    }
+    
+    .service-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+    }
+    
+    .service-icon {
+        width: 80px;
+        height: 80px;
+        background: var(--gradient);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 1.5rem;
+        font-size: 2rem;
+        color: white;
+    }
+    
+    .service-card h3 {
+        font-weight: 600;
+        margin-bottom: 1rem;
+        color: var(--text-dark);
+    }
+    
+    .service-card p {
+        color: #6c757d;
+        margin-bottom: 1.5rem;
+    }
+    
+    .results-section {
+        padding: 80px 0;
+        background: #f8f9fa;
+    }
+    
+    .result-card {
+        padding: 2rem 1rem;
+    }
+    
+    .result-icon {
+        width: 70px;
+        height: 70px;
+        background: var(--gradient);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 1.5rem;
+        font-size: 1.8rem;
+        color: white;
+    }
+    
+    .result-card h3 {
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: var(--primary-color);
+        margin-bottom: 0.5rem;
+    }
+    
+    .result-card p {
+        color: #6c757d;
+        font-weight: 500;
+    }
+    
+    .process-section {
+        padding: 80px 0;
+    }
+    
+    .process-step {
+        text-align: center;
+        padding: 0 1.5rem;
+        position: relative;
+    }
+    
+    .process-step:not(:last-child)::after {
+        content: '';
+        position: absolute;
+        top: 40px;
+        right: -30px;
+        width: 60px;
+        height: 2px;
+        background: var(--primary-color);
+        opacity: 0.3;
+    }
+    
+    .process-number {
+        width: 80px;
+        height: 80px;
+        background: var(--gradient);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 1.5rem;
+        font-size: 1.8rem;
+        font-weight: 700;
+        color: white;
+    }
+    
+    .process-step h3 {
+        font-weight: 600;
+        margin-bottom: 1rem;
+        color: var(--text-dark);
+    }
+    
+    .process-step p {
+        color: #6c757d;
+    }
+    
+    .case-studies-section {
+        padding: 80px 0;
+        background: #f8f9fa;
+    }
+    
+    .case-study-card {
+        background: white;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        transition: all 0.3s ease;
+        height: 100%;
+    }
+    
+    .case-study-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+    }
+    
+    .case-study-img {
+        height: 120px;
+        background: var(--gradient);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 3rem;
+        color: white;
+    }
+    
+    .case-study-content {
+        padding: 2rem;
+    }
+    
+    .case-study-content h3 {
+        font-weight: 600;
+        margin-bottom: 1rem;
+        color: var(--text-dark);
+    }
+    
+    .case-study-content p {
+        color: #6c757d;
+        margin-bottom: 1.5rem;
+    }
+    
+    .case-study-stats {
+        display: flex;
+        justify-content: space-between;
+        border-top: 1px solid #f0f0f0;
+        padding-top: 1.5rem;
+    }
+    
+    .stat {
+        text-align: center;
+    }
+    
+    .stat strong {
+        display: block;
+        font-size: 1.5rem;
+        color: var(--primary-color);
+        margin-bottom: 0.25rem;
+    }
+    
+    .stat span {
+        font-size: 0.9rem;
+        color: #6c757d;
+    }
+    
+    .pricing-section {
+        padding: 80px 0;
+    }
+    
+    .pricing-card {
+        background: white;
+        border-radius: 15px;
+        padding: 2.5rem 2rem;
+        text-align: center;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        transition: all 0.3s ease;
+        border: 1px solid #f0f0f0;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .pricing-card.featured {
+        border: 2px solid var(--primary-color);
+        transform: scale(1.05);
+    }
+    
+    .pricing-card.featured::before {
+        content: 'Most Popular';
+        position: absolute;
+        top: 20px;
+        right: -30px;
+        background: var(--primary-color);
+        color: white;
+        padding: 5px 30px;
+        transform: rotate(45deg);
+        font-size: 0.8rem;
+        font-weight: 600;
+    }
+    
+    .pricing-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+    }
+    
+    .pricing-card.featured:hover {
+        transform: scale(1.05) translateY(-10px);
+    }
+    
+    .pricing-header {
+        margin-bottom: 2rem;
+    }
+    
+    .pricing-name {
+        font-weight: 600;
+        margin-bottom: 1rem;
+        color: var(--text-dark);
+    }
+    
+    .pricing-price {
+        font-size: 3rem;
+        font-weight: 700;
+        color: var(--primary-color);
+        margin-bottom: 0.5rem;
+    }
+    
+    .pricing-period {
+        color: #6c757d;
+    }
+    
+    .pricing-features {
+        list-style: none;
+        padding: 0;
+        margin: 0 0 2rem 0;
+    }
+    
+    .pricing-features li {
+        padding: 8px 0;
+        color: #6c757d;
+        border-bottom: 1px solid #f0f0f0;
+    }
+    
+    .pricing-features li:last-child {
+        border-bottom: none;
+    }
+    
+    .pricing-features li i {
+        color: var(--primary-color);
+        margin-right: 10px;
+    }
+    
+    .cta-section {
+        padding: 80px 0;
+        text-align: center;
+        background: var(--gradient);
+        color: white;
+    }
+    
+    .cta-section h2 {
+        font-weight: 700;
+        margin-bottom: 1rem;
+    }
+    
+    .cta-section p {
+        opacity: 0.9;
+        max-width: 600px;
+        margin: 0 auto 2rem;
+    }
+    
+    .btn-primary-custom {
+        background: var(--gradient);
+        border: none;
+        color: white;
+        padding: 12px 30px;
+        border-radius: 50px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+    }
+    
+    .btn-primary-custom:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 7px 15px rgba(108, 99, 255, 0.4);
+    }
+    
+    .btn-outline-light {
+        border: 2px solid white;
+        color: white;
+        border-radius: 50px;
+        padding: 12px 25px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+    }
+    
+    .btn-outline-light:hover {
+        background-color: white;
+        color: var(--primary-color);
+        transform: translateY(-2px);
+    }
+    
+    @media (max-width: 991px) {
+        .marketing-hero h1 {
+            font-size: 2.5rem;
+        }
+        
+        .process-step:not(:last-child)::after {
+            display: none;
+        }
+        
+        .pricing-card.featured {
+            transform: scale(1);
+            margin: 2rem 0;
+        }
+        
+        .pricing-card.featured:hover {
+            transform: translateY(-10px);
+        }
+    }
+</style>
+</body>
+</html>
